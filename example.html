@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+ 
+        <style>
+#musicBtn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(45deg, #FF512F, #DD2476);
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35), 0 0 20px rgba(255,81,47,0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite alternate, gradientShift 5s infinite linear;
+}
+
+/* Hover effect */
+#musicBtn:hover {
+  transform: scale(1.25);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 28px rgba(221,36,118,0.7);
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Gradient shift animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#musicBtn::after {
+  content: "🔈"; /* սկզբնական icon՝ երաժշտությունը դադարեցված է */
+}
+
+#musicBtn.playing::after {
+  content: "🔊"; /* երբ երաժշտությունը միացված է */
+}
+
+
+        </style>
+    </head> 
+<!-- Music Audio -->
+<audio id="bgMusic" loop>
+  <source src="" type="audio/mpeg"> <!-- այստեղ ավելացրու քո mp3 ֆայլը -->
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn" title="Միացնել/դադարեցնել երաժշտությունը"></button>
+
+
+    </body>
+
+    <script>
+const music = document.getElementById('bgMusic');
+const btn = document.getElementById('musicBtn');
+
+btn.addEventListener('click', () => {
+  if (music.paused) {
+    music.play();
+    btn.classList.add('playing');
+  } else {
+    music.pause();
+    btn.classList.remove('playing');
+  }
+});
+
+
+    </script>
+</html>
